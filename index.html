@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>LevelUp — طوّر نفسك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./project.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="LevelUp home">
+        <span class="brand-mark">L<span>+</span></span>
+        <span><b>LevelUp</b><small data-i18n="tagline">نسختك الأفضل تبدأ اليوم</small></span>
+      </a>
+      <div class="nav-label" data-i18n="menu">القائمة الرئيسية</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard"><span>◈</span><span data-i18n="dashboard">لوحة التحكم</span></button>
+        <button class="nav-item" data-view="daily"><span>✦</span><span data-i18n="daily">التحديات اليومية</span></button>
+        <button class="nav-item" data-view="focus"><span>◷</span><span data-i18n="focus">مساحة التركيز</span></button>
+        <button class="nav-item" data-view="faith"><span>☾</span><span data-i18n="faith">المساحة الدينية</span></button>
+        <button class="nav-item" data-view="games"><span>⌘</span><span data-i18n="games">الألعاب العقلية</span></button>
+        <button class="nav-item" data-view="weekly"><span>▦</span><span data-i18n="weekly">التحديات الأسبوعية</span></button>
+        <button class="nav-item" data-view="monthly"><span>◫</span><span data-i18n="monthly">التحديات الشهرية</span></button>
+        <button class="nav-item" data-view="notes"><span>✎</span><span data-i18n="notes">ملاحظاتي</span></button>
+        <div class="nav-label extra-label" data-i18n="progress">التقدم والمكافآت</div>
+        <button class="nav-item" data-view="achievements"><span>♜</span><span data-i18n="achievements">الإنجازات</span></button>
+        <button class="nav-item" data-view="shop"><span>◇</span><span data-i18n="shop">المتجر</span></button>
+        <button class="nav-item" data-view="subscription"><span>✧</span><span data-i18n="subscription">الاشتراكات</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-mini">
+          <div class="upgrade-icon">✦</div>
+          <b data-i18n="upgradeTitle">ارتقِ بتجربتك</b>
+          <p data-i18n="upgradeText">اكتشف أدوات إضافية لتنظيم أهدافك.</p>
+          <button class="btn btn-small btn-primary" data-view="subscription" data-i18n="explorePlans">استكشف الباقات</button>
+        </div>
+        <button class="profile-mini" id="profileButton">
+          <span class="avatar" id="avatarInitial">ز</span>
+          <span class="profile-copy"><b id="profileName">زائر LevelUp</b><small id="profilePlan">Guest · مجاني</small></span>
+          <span class="profile-dots">•••</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span data-i18n="workspace">مساحة العمل</span><span class="crumb-sep">/</span><b id="pageTitle" data-i18n="dashboard">لوحة التحكم</b></div>
+        <div class="top-actions">
+          <span class="date-chip" id="todayLabel"></span>
+          <button class="icon-button" id="languageButton" title="Switch language">EN</button>
+          <button class="icon-button" id="themeButton" title="Theme">☼</button>
+          <button class="btn btn-outline sign-in-trigger" id="signInButton" data-i18n="signIn">تسجيل الدخول</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <section class="view active" id="view-dashboard">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow"><span class="pulse-dot"></span><span data-i18n="welcomeEyebrow">مساحة تطورك الشخصي</span></div>
+              <h1><span data-i18n="hello">أهلاً بعودتك،</span> <span class="gradient-text" id="welcomeName">يا بطل</span> <span class="wave">✦</span></h1>
+              <p class="muted" data-i18n="welcomeSub">كل خطوة صغيرة اليوم تصنع فرقًا كبيرًا غدًا.</p>
+            </div>
+            <button class="btn btn-primary" data-view="daily"><span>＋</span> <span data-i18n="viewChallenges">عرض التحديات</span></button>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+            <div class="hero-copy">
+              <span class="hero-kicker" data-i18n="dailyMission">مهمة اليوم</span>
+              <h2 data-i18n="heroTitle">تقدم، ولو بخطوة واحدة.</h2>
+              <p data-i18n="heroSub">اختر مهمة واقعية، أكملها، واحتفل بتقدمك.</p>
+              <button class="btn btn-light" data-view="daily"><span data-i18n="startNow">ابدأ الآن</span> <span>↗</span></button>
+            </div>
+            <div class="hero-stat">
+              <div class="ring" id="progressRing"><div><b id="heroPercent">0%</b><small data-i18n="todayDone">منجز اليوم</small></div></div>
+              <span class="hero-stat-caption" id="heroProgressText">0 / 4</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2 data-i18n="overview">نظرة عامة</h2><p data-i18n="overviewSub">ملخص تقدمك حتى هذه اللحظة</p></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-top"><span data-i18n="experience">نقاط الخبرة</span><span class="stat-icon purple">✦</span></div><div class="stat-number"><b id="xpValue">0</b><small>XP</small></div><div class="stat-foot"><span class="positive">↗ <span data-i18n="keepGoing">استمر في التقدم</span></span></div></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="streak">سلسلة الأيام</span><span class="stat-icon orange">♨</span></div><div class="stat-number"><b id="streakValue">0</b><small data-i18n="days">أيام</small></div><div class="stat-foot"><span class="muted" data-i18n="streakHint">خطوة صغيرة كل يوم</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="rank">الرتبة الحالية</span><span class="stat-icon blue">♜</span></div><div class="stat-number rank-number"><b id="rankValue">مبتدئ</b></div><div class="stat-foot"><span class="muted" id="levelText">المستوى 1</span></div></article>
+            <article class="stat-card"><div class="stat-top"><span data-i18n="coins">عملات المتجر</span><span class="stat-icon gold">◇</span></div><div class="stat-number"><b id="coinValue">0</b><small data-i18n="coinsUnit">عملة</small></div><div class="stat-foot"><button class="text-link" data-view="shop" data-i18n="visitShop">اذهب إلى المتجر ←</button></div></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel tasks-panel">
+              <div class="panel-heading"><div><h2 data-i18n="todayTasks">تحديات اليوم</h2><p data-i18n="taskSub">أنجز المهام لتحصل على الخبرة</p></div><button class="text-link" data-view="daily" data-i18n="seeAll">عرض الكل ←</button></div>
+              <div id="dashboardChallenges" class="challenge-list"></div>
+            </section>
+            <section class="panel focus-panel">
+              <div class="panel-heading"><div><h2 data-i18n="focusWidget">جلسة تركيز</h2><p data-i18n="focusWidgetSub">امنح هدفك بعض الوقت</p></div><span class="stat-icon purple">◷</span></div>
+              <div class="timer-wrap"><div class="timer-ring"><div><strong id="timerDisplay">25:00</strong><span data-i18n="focusMinutes">دقيقة تركيز</span></div></div></div>
+              <div class="timer-controls"><button class="btn btn-primary" id="timerStart" data-i18n="startTimer">ابدأ التركيز</button><button class="btn btn-outline" id="timerReset" data-i18n="reset">إعادة</button></div>
+              <p class="timer-note" data-i18n="timerNote">أغلق المشتتات واختر مهمة واحدة.</p>
+            </section>
+          </div>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2 data-i18n="quickAccess">وصول سريع</h2><p data-i18n="quickSub">اختر المساحة التي تحتاجها الآن</p></div></div>
+            <div class="quick-grid">
+              <button class="quick-card" data-view="faith"><span class="quick-icon green">☾</span><b data-i18n="faith">المساحة الدينية</b><small data-i18n="faithQuick">وردك وأهدافك الروحية</small><span class="quick-arrow">↗</span></button>
+              <button class="quick-card" data-view="games"><span class="quick-icon blue">⌘</span><b data-i18n="games">الألعاب العقلية</b><small data-i18n="gamesQuick">درّب عقلك يوميًا</small><span class="quick-arrow">↗</span></button>
+              <button class="quick-card" data-view="notes"><span class="quick-icon orange">✎</span><b data-i18n="notes">ملاحظاتي</b><small data-i18n="notesQuick">دوّن أفكارك وخططك</small><span class="quick-arrow">↗</span></button>
+              <button class="quick-card" data-view="achievements"><span class="quick-icon gold">♜</span><b data-i18n="achievements">الإنجازات</b><small data-i18n="achievementsQuick">شاهد تقدمك</small><span class="quick-arrow">↗</span></button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view" id="view-daily"><div class="page-intro"><span class="eyebrow" data-i18n="dailyLabel">خطوات صغيرة، نتائج كبيرة</span><h1 data-i18n="daily">التحديات اليومية</h1><p class="muted" data-i18n="dailyIntro">اختر ما يناسب يومك، ويمكنك تعديل أهدافك لاحقًا.</p></div><div id="allChallenges" class="challenge-grid"></div></section>
+        <section class="view" id="view-focus"><div class="page-intro"><span class="eyebrow">FOCUS ROOM</span><h1 data-i18n="focus">مساحة التركيز</h1><p class="muted" data-i18n="focusIntro">جلسة واحدة واعية أفضل من ساعة مليئة بالمشتتات.</p></div><div class="panel focus-large"><div class="timer-ring large"><div><strong id="timerDisplayLarge">25:00</strong><span data-i18n="focusMinutes">دقيقة تركيز</span></div></div><div class="timer-controls"><button class="btn btn-primary" id="timerStartLarge" data-i18n="startTimer">ابدأ التركيز</button><button class="btn btn-outline" id="timerResetLarge" data-i18n="reset">إعادة</button></div><label class="field-label" for="focusTask" data-i18n="focusTaskLabel">ما المهمة التي ستركز عليها؟</label><input class="field" id="focusTask" data-i18n-placeholder="focusTaskPlaceholder" placeholder="مثال: مراجعة درس الرياضيات"><p class="muted small" data-i18n="focusPrivacy">المؤقت يعمل داخل هذه الصفحة؛ لا يحظر التطبيقات الأخرى.</p></div></section>
+        <section class="view" id="view-faith"><div class="page-intro"><span class="eyebrow">FAITH SPACE</span><h1 data-i18n="faith">المساحة الدينية</h1><p class="muted" data-i18n="faithIntro">مساحة هادئة لأهدافك الروحية، وفق ما تختاره لنفسك.</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-symbol green">☾</span><h3 data-i18n="faithGoal">هدف روحي اليوم</h3><p data-i18n="faithGoalText">اختر هدفًا مناسبًا لوقتك وظروفك.</p><label class="check-row"><input type="checkbox" class="faith-check" data-id="read"><span data-i18n="faithOption1">قراءة ورد من القرآن</span></label><label class="check-row"><input type="checkbox" class="faith-check" data-id="dhikr"><span data-i18n="faithOption2">الأذكار</span></label><label class="check-row"><input type="checkbox" class="faith-check" data-id="reflect"><span data-i18n="faithOption3">تأمل معنى أو درس</span></label><button class="btn btn-primary" id="saveFaith" data-i18n="saveChoices">حفظ اختياراتي</button></article><article class="feature-card quote-card"><span class="feature-symbol gold">✧</span><h3 data-i18n="gentleReminder">تذكير لطيف</h3><p data-i18n="gentleReminderText">الاستمرارية لا تعني الكمال. اختر ما تستطيع، وعد عندما تكون مستعدًا.</p><small data-i18n="faithNote">التذكيرات اختيارية، ولا توجد مقارنة دينية بين المستخدمين.</small></article></div></section>
+        <section class="view" id="view-games"><div class="page-intro"><span class="eyebrow">BRAIN ARENA</span><h1 data-i18n="games">الألعاب العقلية</h1><p class="muted" data-i18n="gamesIntro">تمرين قصير للعقل. العب للمتعة والتعلم.</p></div><div class="feature-grid"><article class="feature-card game-card"><span class="feature-symbol blue">#</span><h3 data-i18n="memoryGame">تحدي الذاكرة</h3><p data-i18n="memoryText">احفظ الأرقام ثم اكتبها بالترتيب.</p><div id="memoryDigits" class="memory-digits">— — —</div><input class="field" id="memoryAnswer" inputmode="numeric" data-i18n-placeholder="memoryPlaceholder" placeholder="اكتب الأرقام هنا"><button class="btn btn-primary" id="memoryStart" data-i18n="play">ابدأ اللعبة</button><p id="memoryFeedback" class="small muted" aria-live="polite"></p></article><article class="feature-card"><span class="feature-symbol purple">?</span><h3 data-i18n="logicGame">لغز منطقي</h3><p data-i18n="logicQuestion">ما العدد التالي في السلسلة: 2، 4، 8، 16، ؟</p><div class="answer-row"><button class="answer-option" data-answer="24">24</button><button class="answer-option" data-answer="32">32</button><button class="answer-option" data-answer="30">30</button></div><p id="logicFeedback" class="small muted" aria-live="polite"></p></article></div></section>
+        <section class="view" id="view-weekly"><div class="page-intro"><span class="eyebrow">WEEKLY QUEST</span><h1 data-i18n="weekly">التحديات الأسبوعية</h1><p class="muted" data-i18n="weeklyIntro">قسّم هدفك الكبير إلى خطوات يمكن تنفيذها.</p></div><div id="weeklyChallenges" class="challenge-grid"></div></section>
+        <section class="view" id="view-monthly"><div class="page-intro"><span class="eyebrow">MONTHLY MILESTONES</span><h1 data-i18n="monthly">التحديات الشهرية</h1><p class="muted" data-i18n="monthlyIntro">اختر مشروعًا صغيرًا واعمل عليه بالتدريج.</p></div><div id="monthlyChallenges" class="challenge-grid"></div></section>
+        <section class="view" id="view-notes"><div class="page-intro"><span class="eyebrow">YOUR JOURNAL</span><h1 data-i18n="notes">ملاحظاتي</h1><p class="muted" data-i18n="notesIntro">مساحة خاصة لأفكارك وخططك اليومية.</p></div><div class="panel notes-panel"><label class="field-label" for="noteTitle" data-i18n="noteTitleLabel">عنوان الملاحظة</label><input class="field" id="noteTitle" data-i18n-placeholder="noteTitlePlaceholder" placeholder="عنوان مختصر"><label class="field-label" for="noteBody" data-i18n="noteBodyLabel">المحتوى</label><textarea class="field textarea" id="noteBody" rows="7" data-i18n-placeholder="noteBodyPlaceholder" placeholder="اكتب أفكارك هنا..."></textarea><div class="form-actions"><button class="btn btn-primary" id="saveNote" data-i18n="saveNote">حفظ الملاحظة</button><span class="muted small" data-i18n="notesLocalHint">في النسخة التجريبية تُحفظ الملاحظات على هذا الجهاز فقط.</span></div><div id="notesList" class="notes-list"></div></div></section>
+        <section class="view" id="view-achievements"><div class="page-intro"><span class="eyebrow">YOUR MILESTONES</span><h1 data-i18n="achievements">الإنجازات</h1><p class="muted" data-i18n="achievementsIntro">احتفل بالخطوات التي حققتها، مهما كانت صغيرة.</p></div><div id="achievementGrid" class="achievement-grid"></div></section>
+        <section class="view" id="view-shop"><div class="page-intro"><span class="eyebrow">REWARD SHOP</span><h1 data-i18n="shop">المتجر</h1><p class="muted" data-i18n="shopIntro">استخدم العملات الافتراضية لتخصيص تجربتك.</p></div><div class="wallet-banner"><span>◇</span><div><small data-i18n="yourBalance">رصيدك الحالي</small><b><span id="shopCoinValue">0</span> <span data-i18n="coinsUnit">عملة</span></b></div></div><div id="shopGrid" class="shop-grid"></div></section>
+        <section class="view" id="view-subscription"><div class="page-intro"><span class="eyebrow">LEVELUP MEMBERSHIP</span><h1 data-i18n="subscription">الاشتراكات</h1><p class="muted" data-i18n="subscriptionIntro">ابدأ مجانًا، واختر الأدوات الإضافية عندما تحتاج إليها.</p></div><div id="plansGrid" class="plans-grid"></div><p class="muted small payment-note" data-i18n="paymentNote">الخطط المعروضة تجريبية ولا تتم أي عملية دفع في هذه النسخة.</p></section>
+      </section>
+      <footer class="footer"><span>© 2026 LevelUp</span><span data-i18n="footerText">خطوة صغيرة اليوم، فرق كبير غدًا.</span><button class="text-link" id="footerAuth" data-i18n="account">الحساب</button></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="closeAuth" aria-label="Close">×</button>
+      <div class="modal-brand brand-mark">L<span>+</span></div>
+      <h2 id="authTitle" data-i18n="authTitle">مرحبًا بك في LevelUp</h2>
+      <p class="muted" data-i18n="authSub">سجّل الدخول لمزامنة تقدمك عبر أجهزتك.</p>
+      <div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login" data-i18n="login">تسجيل الدخول</button><button class="auth-tab" data-auth-mode="signup" data-i18n="signup">إنشاء حساب</button></div>
+      <form id="authForm">
+        <label class="field-label" for="authEmail" data-i18n="email">البريد الإلكتروني</label><input class="field" type="email" id="authEmail" required autocomplete="email" placeholder="name@example.com">
+        <label class="field-label" for="authPassword" data-i18n="password">كلمة المرور</label><input class="field" type="password" id="authPassword" required minlength="8" autocomplete="current-password" data-i18n-placeholder="passwordHint" placeholder="8 أحرف على الأقل">
+        <button class="btn btn-primary auth-submit" type="submit" id="authSubmit" data-i18n="login">تسجيل الدخول</button>
+      </form>
+      <button class="text-link guest-link" id="continueGuest" data-i18n="continueGuest">المتابعة كزائر</button>
+      <p id="authMessage" class="small muted" aria-live="polite"></p>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="./project.js"></script>
+</body>
+</html>
